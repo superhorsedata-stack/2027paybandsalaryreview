@@ -62,22 +62,24 @@ th{font-weight:600;color:var(--mute);font-size:12.5px;position:sticky;top:0;back
 <label>Web app address<input id="gUrl" name="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="url" required></label>
 <label>Password<input id="gPw" name="password" type="password" autocomplete="current-password" required></label>
 <label>Your name (shown in the log)<input id="gWho" name="username" autocomplete="username" placeholder="e.g. Art – Mac mini"></label>
-<label class="gk"><input id="gKeep" type="checkbox"> Keep me signed in on this device</label>
+<label class="gk"><input id="gKeep" type="checkbox"> Keep me signed in on this device (skip this screen)</label>
 <button class="p" id="gGo" type="submit">Sign in</button>
 <p id="gMsg" role="alert"></p>
 </form></div>
-<header class="top"><div class="w">
+<header class="top"><div class="w" style="position:relative">
+<button id="bOut" title="Forget the password on this device and lock the modeller">🔒 Sign out</button>
 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span style="background:#fff;border-radius:10px;padding:5px 8px;display:inline-flex;flex:none"><img src="data:image/jpeg;base64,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" alt="Super Horse Energy Drink logo" style="height:84px;width:auto;display:block"></span><h1 style="margin:0">Pay band modeller &amp; total reward, 2027</h1></div>
-<div class="ver" id="ver">v2.12.0 · 23 Dec 2026 · <span id="sver">Apps Script: not connected</span> · <span id="setst">settings: this device only</span> · employee data from Google Sheet</div>
+<div class="ver" id="ver">v2.12.7 · 28 Dec 2026 · <span id="sver">Apps Script: not connected</span> · <span id="setst">settings: this device only</span> · employee data from Google Sheet</div>
 <div id="roBan" hidden role="status"><b>READ-ONLY</b> · viewer access — you can look, filter, sort and download, but nothing can be changed or saved.</div>
 <div class="kpi" id="kpi"><div><b>—</b><span>Load employee data to start</span></div></div>
 <div class="prog" id="prog"></div>
 <div class="bar">
 <button class="p" id="bLoad">Load from sheet</button>
-<button id="bOut" title="Forget the password on this device and lock the modeller">Sign out</button>
 <button class="p" id="bSave" disabled>Save changes to sheet</button>
 <button id="bCsvIn">Load CSV instead</button>
 <button id="bCsv">Export results CSV</button>
+<button id="bPdfL" title="Only the rows shown in the Employees table, in the same order: ID, Tên, Job title, Years, Current, Proposed, Change, %. Use filters and sort first (e.g. sort by % for the top 10).">PDF · this list</button>
+<select id="pdfN" aria-label="Rows in the PDF" title="How many of the shown rows go into the PDF"><option value="0">all rows</option><option value="10">first 10</option><option value="20">first 20</option></select>
 <button id="bPdfS" title="All active staff: current, increase %, increase ₫, proposed. Marked DRAFT with the version time.">Board PDF · simple list</button>
 <button id="bPdfD" title="All active staff with band, position, status, why, decision and note. Marked DRAFT with the version time.">Board PDF · detailed list</button>
 <button id="bReset">Reset settings</button>
@@ -140,6 +142,9 @@ button.add{min-height:34px;padding:4px 12px;font-size:14px;margin-top:8px}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
 #ySc{position:relative;z-index:0}
 body.locked>:not(#gate){display:none!important}
+#bOut{position:absolute;top:0;right:clamp(12px,3vw,32px);background:#fff;color:#c62828;border:2px solid #c62828;font-weight:700;border-radius:20px;padding:6px 16px;min-height:38px;cursor:pointer;z-index:5}
+#bOut:hover{background:#c62828;color:#fff}
+@media(max-width:700px){#bOut{position:static;margin-bottom:10px}}
 #gate{display:none;position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0b6e46,#00a862);align-items:center;justify-content:center;padding:20px;overflow:auto}
 body.locked #gate{display:flex}
 #gForm{background:#fff;color:#0b0b10;border-radius:16px;padding:26px 26px 18px;width:min(440px,100%);box-shadow:0 18px 50px rgba(0,0,0,.25)}
@@ -347,26 +352,24 @@ details.conn summary{cursor:pointer;font-weight:600}
 <div class="page" id="p-bon" hidden>
 <section><div class="w">
 <h2>Service bonus 2026 <span style="font-weight:500;color:var(--mute);font-size:16px">(paid early 2027)</span></h2>
+<p style="margin:0 0 10px"><button id="bBonPdf" title="How the bonus is worked out and the bonus scale, in Vietnamese and English. No names, divisions or totals.">PDF · how the bonus works</button></p>
 <p class="sub">Rewards length of service. Paid on the 2026 base salary, so 2027 raises don't change it. Settings are saved to the Google Sheet and logged in Change_Log.</p>
 <div class="sc">
 <div class="card">
 <h3>How it's worked out</h3>
-<p class="hint">Each person can earn up to a maximum % of one month's pay, set by their years of service. That maximum is then scaled by three parts.</p>
+<p class="hint">Each person can earn up to a maximum % of one month's pay, set by their years of service. That maximum is then split into two parts: service and management discretion.</p>
 <div class="fx">Bonus = 2026 base × max % × (
 <span class="t" style="background:#0072B2">service</span> +
-<span class="t" style="background:#009E73">attendance</span> × attendance % +
 <span class="t" style="background:#CC79A7">discretion</span> × discretion % )</div>
 <div class="wbar" id="wBar"></div>
 <div class="fld"><span><span class="dot" style="background:#0072B2"></span><b>Service</b><small>Paid in full to everyone eligible</small></span><span class="ig sm"><input type="number" id="bWs" step="5" min="0" max="100"><span>%</span></span></div>
-<div class="fld"><span><span class="dot" style="background:#009E73"></span><b>Attendance</b><small>× days worked ÷ working days</small></span><span class="ig sm"><input type="number" id="bWa" step="5" min="0" max="100"><span>%</span></span></div>
 <div class="fld"><span><span class="dot" style="background:#CC79A7"></span><b>Management discretion</b><small>× each person's discretion % (in the table below)</small></span><span class="ig sm"><input type="number" id="bWdi" step="5" min="0" max="100"><span>%</span></span></div>
 <div class="fld"><span><b>Parts add up to</b></span><span id="wSum"></span></div>
-<div class="fld"><span><b>Working days in 2026</b><small>Attendance = (working days − leave days) ÷ working days. Leave days = leave hours ÷ hours per day (Leave tab)</small></span><span class="ig"><input type="number" id="bWd" step="1" min="1"><span>days</span></span></div>
 <div class="ex" id="bEx"></div>
 </div>
 <div class="card">
 <h3>Bonus scale</h3>
-<p class="hint">Maximum % of one month's base pay, by years of service at the end of 2026. Years = last year's list + 1.</p>
+<p class="hint">Maximum % of one month's base pay, by years of service at the end of 2026. Years = full years from DateStart (contract date, KÝ HĐ) to 31/12/2026 inclusive. If YearsService2026Prior is filled, that + 1 is used instead.</p>
 <div id="sct"></div>
 <button class="add" id="bAddS">+ Add tier</button>
 </div>
@@ -542,7 +545,7 @@ async function boardPdf(kind,R,S,meta){
   const up=m=>Math.ceil(m*S.min/1000)*1000;
   const gOrder=Object.fromEntries(S.grades.map((g,i)=>[g.id,i]));
   const rows=[...R].sort((a,b)=>(gOrder[a.g.id]??99)-(gOrder[b.g.id]??99)||String(a.div).localeCompare(String(b.div))||b.sal-a.sal);
-  const title=land?'Detailed list':'Simple list';
+  const short=kind==='list',title=land?'Detailed list':short?'Meeting list':'Simple list';
   const stampLine=`Version as at ${vnTime(meta.asAt)} (Vietnam time, UTC+7)  ·  Employee data read ${vnTime(meta.dataAt)}  ·  Grades and rules last saved ${meta.setAt?vnTime(new Date(meta.setAt)):'—'}  ·  Source: ${meta.src}`;
 
   // ----- page furniture: header, DRAFT banner, watermark, footer (drawn on every page) -----
@@ -575,6 +578,7 @@ async function boardPdf(kind,R,S,meta){
   const tw=(W-2*M-7*2.5)/8;let y=top;
   tiles.forEach(([b,s],i)=>{const x=M+i*(tw+2.5);doc.setFillColor(...TINT);doc.roundedRect(x,y,tw,14,1.5,1.5,'F');doc.setTextColor(...INK);doc.setFont('Inter','bold');doc.setFontSize(land?10:8.6);doc.text(b,x+2,y+6);doc.setFont('Inter','normal');doc.setFontSize(land?6.4:5.6);doc.setTextColor(...MUTE);doc.text(doc.splitTextToSize(s,tw-3),x+2,y+10)});
   y+=18;
+  if(!short){
   // grade summary
   const gsum=S.grades.map(g=>{const rr=R.filter(r=>r.g.id===g.id),c=rr.reduce((s,r)=>s+r.sal,0),p=rr.reduce((s,r)=>s+r.p,0);return[g.id+'  '+g.name,n0(Math.ceil(g.f*S.min/1000)*1000)+' – '+n0(Math.ceil(g.c*S.min/1000)*1000),rr.length,n0(c),n0(p),sgn(p-c),c?pc((p/c-1)*100):'—']}).filter(r=>r[2]>0);
   gsum.push(['All grades','',R.length,n0(cur),n0(pro),sgn(ch),pc(cur?ch/cur*100:0)]);
@@ -586,6 +590,8 @@ async function boardPdf(kind,R,S,meta){
   doc.setFontSize(6.8);doc.setTextColor(...MUTE);
   const how=`How the figures are worked out: Increase ₫ = Proposed − Current. Increase % = Increase ₫ ÷ Current × 100. Band floor = grade floor multiple × regional minimum wage (${n0(S.min)} ₫, Region III from 1 Jan 2027), rounded up to the next 1,000 ₫; ceiling likewise. Proposed = the band rules, unless a decision is recorded: No change keeps current pay; Approved and Override use the amount entered. Base salary only — service bonus, allowances, benefits and insurance are not included. Rows are grouped by grade, then division, highest current pay first.`;
   const hl=doc.splitTextToSize(how,W-2*M);doc.text(hl,M,y+2);y+=hl.length*2.6+4;
+  }else{doc.setFontSize(7.6);doc.setTextColor(...MUTE);
+    const fl=doc.splitTextToSize(`Rows as shown in the modeller: ${meta.filter||'all active staff'}. Change ₫ = Proposed − Current. % = Change ₫ ÷ Current × 100. Base salary per month.`,W-2*M);doc.text(fl,M,y+1);y+=fl.length*3+3}
 
   // ----- main list -----
   let head,body,cs;
@@ -593,7 +599,12 @@ async function boardPdf(kind,R,S,meta){
   const groups=S.grades.map(grpRow).filter(x=>x.rr.length);
   const unknown=rows.filter(r=>!(r.g.id in gOrder));if(unknown.length)groups.push({g:{id:'?',name:'Unknown grade'},rr:unknown});
   body=[];let i=0;
-  if(!land){
+  if(short){
+    head=[['ID','Tên','Job title','Years','Current ₫','Proposed ₫','Change ₫','%']];
+    R.forEach(r=>body.push([r.id,r.vn||r.name,r.title||'—',r.ten!=null?r.ten.toFixed(1):'—',n0(r.sal),n0(r.p),sgn(r.d),r.sal?pc(r.dp):'—']));
+    body.push([{content:`Total · ${R.length} staff`,colSpan:4,styles:{fontStyle:'bold'}},{content:n0(cur),styles:{fontStyle:'bold',halign:'right'}},{content:n0(pro),styles:{fontStyle:'bold',halign:'right'}},{content:sgn(ch),styles:{fontStyle:'bold',halign:'right'}},{content:pc(cur?ch/cur*100:0),styles:{fontStyle:'bold',halign:'right'}}]);
+    cs={0:{cellWidth:16},1:{cellWidth:46},2:{cellWidth:40},3:{cellWidth:13,halign:'right'},4:{halign:'right'},5:{halign:'right',fontStyle:'bold'},6:{halign:'right'},7:{cellWidth:15,halign:'right'}};
+  }else if(!land){
     head=[['#','ID','Name','Division','Grade','Current ₫','Increase %','Increase ₫','Proposed ₫']];
     groups.forEach(({g,rr})=>{body.push([{content:`${g.id}  ${g.name}  ·  band ${n0(up(g.f))} – ${n0(up(g.c))} ₫  ·  ${rr.length} staff`,colSpan:9,styles:{fillColor:TINT,fontStyle:'bold',halign:'left'}}]);
       rr.forEach(r=>body.push([++i,r.id,r.name,r.div,r.g.id,n0(r.sal),r.sal?pc(r.dp):'—',sgn(r.d),n0(r.p)]))});
@@ -614,7 +625,7 @@ async function boardPdf(kind,R,S,meta){
     didParseCell:d=>{if(d.section!=='body')return;const raw=d.cell.raw;
       if(land&&d.column.index===5){const t=String(raw);d.cell.styles.textColor=t.startsWith('below')?[178,24,30]:t.startsWith('above')?[154,100,0]:[0,120,70]}
       if(land&&d.column.index===11&&String(raw).includes('Warning:'))d.cell.styles.textColor=[178,24,30];
-      if((land&&d.column.index===8)||(!land&&d.column.index===7)){if(String(raw).startsWith('+'))d.cell.styles.textColor=[0,120,70]}},
+      if((land&&d.column.index===8)||(!land&&!short&&d.column.index===7)||(short&&d.column.index===6)){if(String(raw).startsWith('+'))d.cell.styles.textColor=[0,120,70]}},
     didDrawCell:d=>{const raw=d.cell.raw;if(d.section!=='body'||!raw||raw.pos===undefined)return;
       // band position bar: open circle = current, filled = proposed
       const x=d.cell.x+2,w=d.cell.width-4,cy=d.cell.y+d.cell.height/2,cl=v=>Math.max(0,Math.min(1,v||0));
@@ -625,15 +636,121 @@ async function boardPdf(kind,R,S,meta){
       if(!raw.moved){doc.setFillColor(...INK);doc.circle(a,cy,0.6,'F')}}});
   if(land){const ly=Math.min(doc.lastAutoTable.finalY+4,H-16);doc.setFontSize(6.6);doc.setTextColor(...MUTE);doc.text('Band position: open circle = current pay, blue dot = proposed pay, left edge = band floor, right edge = band ceiling.',M,ly)}
   const total=doc.getNumberOfPages();for(let p=1;p<=total;p++)furniture(p,total);
-  const name=`SH_Pay_Review_2027_${land?'Detailed':'Simple'}_DRAFT_${vnStamp(meta.asAt)}.pdf`;
+  const name=`SH_Pay_Review_2027_${land?'Detailed':short?'Meeting_list':'Simple'}_DRAFT_${vnStamp(meta.asAt)}.pdf`;
   doc.save(name);return name;
+}
+// ---------- Service bonus explainer PDF (no individual data) ----------
+async function bonusInfoPdf(S,meta){
+  await pdfLibs();
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+  doc.addFileToVFS('Inter-400.ttf',INTER_400);doc.addFont('Inter-400.ttf','Inter','normal');
+  doc.addFileToVFS('Inter-700.ttf',INTER_700);doc.addFont('Inter-700.ttf','Inter','bold');
+  // Inter has no italic file: English lines are set in a slanted copy of the regular face via a text transform
+  const W=210,H=297,M=16,RED=[224,38,43],INK=[20,33,61],MUTE=[96,104,118],LINE=[220,214,200],TINT=[248,244,236];
+  const BLUE=[0,114,178],PINK=[204,121,167],AMB=[230,159,0];
+  const n0=v=>Math.round(v).toLocaleString('en-US');
+  const wS=Math.round(S.wS*100),wD=Math.round(S.wD*100);
+  const sc=[];[...S.scale].sort((a,b)=>a[0]-b[0]).forEach(([lo,p])=>{if(!(sc.length&&sc[sc.length-1][1]===p))sc.push([lo,p])});   // same % next to each other = one group
+  const tiers=sc.map(([lo,p],i)=>{const hi=sc[i+1]?.[0];return{lo,hi,p,l:hi==null?`${lo}+`:hi-1===lo?`${lo}`:`${lo}–${hi-1}`}}).filter(t=>t.p>0||t.lo>0);
+  const maxP=y=>{let m=0;sc.forEach(([mn,pc])=>{if(y>=mn)m=pc});return m};
+  const en=(t,x,y,o={})=>{doc.setFont('Inter','normal');doc.text(t,x,y,{...o,renderingMode:'fill'});};   // English line (lighter colour)
+  let y=0;
+  const head=()=>{
+    if(meta.logo)try{doc.addImage(meta.logo,'JPEG',M,10,18,15)}catch(e){}
+    doc.setTextColor(...INK);doc.setFont('Inter','bold');doc.setFontSize(17);doc.text('Thưởng thâm niên',M+22,17);
+    doc.setFont('Inter','normal');doc.setFontSize(11);doc.setTextColor(...MUTE);doc.text('Service bonus · cách tính và bảng mức thưởng',M+22,23);
+    const bt='BẢN NHÁP · DRAFT';doc.setFont('Inter','bold');doc.setFontSize(9.5);const bw=doc.getTextWidth(bt)+8;
+    doc.setFillColor(...RED);doc.roundedRect(W-M-bw,10,bw,7.5,1.5,1.5,'F');doc.setTextColor(255);doc.text(bt,W-M-bw/2,15.1,{align:'center'});
+    doc.setFont('Inter','normal');doc.setFontSize(7.2);doc.setTextColor(...RED);doc.text('có thể thay đổi · subject to change',W-M,21.5,{align:'right'});
+    doc.setTextColor(...MUTE);doc.setFontSize(7.4);
+    doc.text(`Phiên bản / version as at ${vnTime(meta.asAt)} (giờ Việt Nam) · cài đặt lưu / settings saved ${meta.setAt?vnTime(new Date(meta.setAt)):'—'}`,M,31);
+    doc.setDrawColor(...LINE);doc.setLineWidth(0.3);doc.line(M,33.5,W-M,33.5);y=41};
+  const foot=(pg,tot)=>{doc.setPage(pg);doc.saveGraphicsState();doc.setGState(new doc.GState({opacity:0.06}));doc.setTextColor(...RED);doc.setFont('Inter','bold');doc.setFontSize(110);doc.text('DRAFT',W/2,H/2+20,{align:'center',angle:28});doc.restoreGraphicsState();
+    doc.setDrawColor(...LINE);doc.line(M,H-13,W-M,H-13);doc.setFont('Inter','normal');doc.setFontSize(6.9);doc.setTextColor(...MUTE);
+    doc.text('Lưu hành nội bộ — không phát tán khi chưa có văn bản đồng ý của anh Dung, Trưởng phòng Hành chính. Chỉ mang tính tham khảo.',M,H-9);
+    doc.text('Internal — do not distribute without written permission from Anh Dung, Office Manager. Guide only.',M,H-5.5);
+    doc.text(`Trang ${pg}/${tot} · ${meta.ver}`,W-M,H-5.5,{align:'right'})};
+  const h2=(vn,e)=>{doc.setFont('Inter','bold');doc.setFontSize(13);doc.setTextColor(...INK);doc.text(vn,M,y);const w=doc.getTextWidth(vn+'  ');doc.setFont('Inter','normal');doc.setFontSize(10.5);doc.setTextColor(...BLUE);doc.text('· '+e,M+w,y);y+=3;doc.setDrawColor(...AMB);doc.setLineWidth(0.8);doc.line(M,y,M+14,y);y+=6};
+  const para=(vn,e,ind=0)=>{doc.setFont('Inter','normal');doc.setFontSize(9.6);doc.setTextColor(0);const a=doc.splitTextToSize(vn,W-2*M-ind);doc.text(a,M+ind,y);y+=a.length*4.3;
+    doc.setFontSize(8.6);doc.setTextColor(...MUTE);const b=doc.splitTextToSize(e,W-2*M-ind);doc.text(b,M+ind,y);y+=b.length*3.8+2.6};
+  head();
+
+  // ---- 1. Formula ----
+  h2('1. Cách tính','How it is calculated');
+  doc.setFillColor(...TINT);doc.roundedRect(M,y-2,W-2*M,27,2.5,2.5,'F');
+  // formula as coloured chips
+  const chips=[['Thưởng','Bonus',INK,null],['=','',INK,null],['Lương cơ bản 2026','2026 base salary',INK,[255,255,255]],['×','',INK,null],['Mức tối đa %','Max % (years)',AMB,[255,241,194]],['×','',INK,null],['(',null,INK,null],
+    [`${wS}% thâm niên`,'service',BLUE,[221,236,246]],['+','',INK,null],[`${wD}% × đánh giá %`,"manager's assessment",PINK,[246,226,238]],[')',null,INK,null]];
+  let x=M+4;const cy=y+7;
+  chips.forEach(([t,s,c,bg])=>{doc.setFont('Inter','bold');doc.setFontSize(9.2);const tw=doc.getTextWidth(t);
+    if(bg){doc.setFillColor(...bg);doc.setDrawColor(...c);doc.setLineWidth(0.3);doc.roundedRect(x-1.6,cy-5,tw+3.2,7.4,1.5,1.5,'FD')}
+    doc.setTextColor(...c);doc.text(t,x,cy);if(s){doc.setFont('Inter','normal');doc.setFontSize(6.8);doc.setTextColor(...MUTE);doc.text(s,x+tw/2,cy+6.4,{align:'center',maxWidth:34})}
+    x+=tw+(bg?4.4:2.4)});
+  doc.setFont('Inter','normal');doc.setFontSize(7.8);doc.setTextColor(...MUTE);doc.text('Kết quả làm tròn đến 1.000 ₫ · rounded to the nearest 1,000 ₫',M+4,y+21.5);
+  y+=31;
+  const parts=[
+    ['Lương cơ bản 2026','Mức lương cơ bản tháng của năm 2026. Tăng lương năm 2027 không làm thay đổi khoản thưởng này.','2026 base salary — monthly base pay in 2026. 2027 raises do not change this bonus.'],
+    ['Mức tối đa %','Tùy theo số năm làm việc (bảng ở mục 2). Ví dụ 10 năm = '+maxP(10)+'% của một tháng lương, tức '+(maxP(10)/100).toFixed(1)+' tháng.',"Max % — set by years of service (table in section 2). E.g. 10 years = "+maxP(10)+'% of one month\'s pay ('+(maxP(10)/100).toFixed(1)+' months).'],
+    [`${wS}% thâm niên`,`Phần này được trả đủ cho mọi người đủ điều kiện, chỉ dựa vào số năm làm việc.`,`Service (${wS}%) — paid in full to everyone eligible, based on years alone.`],
+    [`${wD}% đánh giá của quản lý`,`Ban giám đốc toàn quyền quyết định, từ 0% đến 100% (mặc định 100%).`,`Assessment (${wD}%) — set from 0% to 100% at the sole discretion of management (100% unless changed).`]];
+  parts.forEach(([k,v,e])=>{doc.setFont('Inter','bold');doc.setFontSize(9.6);doc.setTextColor(0);doc.text('• '+k,M,y);y+=4.3;para(v,e,4)});
+
+  // ---- 2. Scale ----
+  y+=1;h2('2. Bảng mức thưởng','Bonus scale');
+  // bar chart
+  const cx0=M+4,cw=W-2*M-8,chH=34,base=y+chH,mx=Math.max(...tiers.map(t=>t.p)),bw=cw/tiers.length;
+  doc.setDrawColor(...LINE);doc.setLineWidth(0.2);[0,100,200,300,400,500,600].filter(v=>v<=mx).forEach(v=>{const yy=base-v/mx*chH;doc.line(cx0,yy,cx0+cw,yy);doc.setFontSize(6.5);doc.setTextColor(...MUTE);doc.text(v+'%',cx0-1,yy+1,{align:'right'})});
+  tiers.forEach((t,i)=>{const hh=t.p/mx*chH,bx=cx0+i*bw+bw*0.18,bwi=bw*0.64;doc.setFillColor(...(t.hi==null?RED:AMB));doc.roundedRect(bx,base-hh,bwi,hh,1,1,'F');if(hh>1.2)doc.rect(bx,base-Math.min(hh,1.2),bwi,Math.min(hh,1.2),'F');
+    doc.setFont('Inter','bold');doc.setFontSize(8);doc.setTextColor(...INK);doc.text((t.p/100).toFixed(1),bx+bwi/2,base-hh-1.6,{align:'center'});
+    doc.setFont('Inter','normal');doc.setFontSize(7.6);doc.text(t.l,bx+bwi/2,base+4,{align:'center'})});
+  doc.setFontSize(7);doc.setTextColor(...MUTE);doc.text('Số tháng lương tối đa theo số năm làm việc · maximum months of pay by years of service',cx0,base+8.5);
+  y=base+13;
+  doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',
+    head:[['Số năm làm việc\nYears of service','Mức tối đa\nMax % of 1 month','Bằng\n= months of pay','Ví dụ lương 5.000.000 ₫\nExample, base 5,000,000 ₫ (đánh giá 100%)']],
+    body:tiers.map(t=>[t.hi==null?`${t.lo} năm trở lên · ${t.lo}+ yrs`:t.l.includes('–')?`${t.l} năm · yrs`:`${t.l} năm · yr${t.lo>1?'s':''}`,t.p+'%',(t.p/100).toFixed(1)+' tháng',n0(Math.round(5e6*t.p/100*(S.wS+S.wD)/1000)*1000)+' ₫']),
+    styles:{font:'Inter',fontSize:8.6,cellPadding:1.6,textColor:INK,lineColor:LINE,lineWidth:0.15},headStyles:{fillColor:INK,textColor:255,fontStyle:'bold',fontSize:8},
+    columnStyles:{1:{halign:'right',fontStyle:'bold'},2:{halign:'right'},3:{halign:'right'}},
+    didParseCell:d=>{if(d.section==='body'&&d.row.index===tiers.length-1)d.cell.styles.textColor=[178,24,30]}});
+
+  // ---- 3. Examples (new page) ----
+  doc.addPage();head();
+  h2('3. Ví dụ','Worked examples');
+  const ex=[[2,4800000,100],[10,6000000,80],[22,7500000,50]];
+  doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',
+    head:[['','Ví dụ A','Ví dụ B','Ví dụ C']],
+    body:[
+      ['Số năm · years',...ex.map(e=>String(e[0]))],
+      ['Lương cơ bản 2026 · base',...ex.map(e=>n0(e[1])+' ₫')],
+      ['Mức tối đa · max %',...ex.map(e=>maxP(e[0])+'%')],
+      ['Đánh giá · assessment',...ex.map(e=>e[2]+'%')],
+      ['Cách tính · working',...ex.map(([yy,b,d])=>`${n0(b)} × ${maxP(yy)}% × (${wS}% + ${wD}% × ${d}%)`)],
+      ['Thưởng · bonus',...ex.map(([yy,b,d])=>n0(Math.round(b*maxP(yy)/100*(S.wS+S.wD*d/100)/1000)*1000)+' ₫')],
+      ['= số tháng lương · months',...ex.map(([yy,b,d])=>(Math.round(b*maxP(yy)/100*(S.wS+S.wD*d/100)/1000)*1000/b).toFixed(2))]],
+    styles:{font:'Inter',fontSize:8.8,cellPadding:2,textColor:INK,lineColor:LINE,lineWidth:0.15,halign:'right',valign:'middle'},headStyles:{fillColor:INK,textColor:255,fontStyle:'bold',halign:'right'},
+    columnStyles:{0:{halign:'left',fontStyle:'bold',cellWidth:48,textColor:INK}},
+    didParseCell:d=>{if(d.section==='body'&&d.row.index===5){d.cell.styles.fontStyle='bold';d.cell.styles.fontSize=10.5;d.cell.styles.fillColor=[255,241,194]}if(d.section==='body'&&d.row.index===4){d.cell.styles.fontSize=7.8;d.cell.styles.textColor=MUTE}}});
+  y=doc.lastAutoTable.finalY+4;
+  para(`Người làm lâu năm được thưởng nhiều hơn rõ rệt: ví dụ C (22 năm) nhận gấp nhiều lần ví dụ A (2 năm), dù lương cơ bản chỉ cao hơn một ít. Thâm niên được ghi nhận qua thưởng thâm niên, còn lương cơ bản theo công việc và khung lương.`,
+       'Long service is rewarded clearly: example C (22 years) gets several times example A (2 years), although base pay is only a little higher. Service is rewarded through this bonus; base pay follows the job and its pay band.');
+
+  // ---- 4. Rules ----
+  y+=2;h2('4. Quy định','Rules');
+  [['Thâm niên tính từ ngày ký hợp đồng lao động đến hết ngày 31/12, theo số năm làm việc đủ (không làm tròn). Dưới 1 năm: chưa có thưởng thâm niên.',"Years of service are counted from the labour contract date up to and including 31 December, in full years (no rounding up). Under 1 year: no service bonus yet."],
+   ['Trả mỗi năm một lần, vào đầu năm sau (thưởng 2026 trả đầu năm 2027).','Paid once a year, early the following year (the 2026 bonus is paid in early 2027).'],
+   ['Tính trên lương cơ bản; không tính phụ cấp, làm thêm giờ hay phúc lợi.','Calculated on base salary only — not allowances, overtime or benefits.'],
+   ['Người không đủ điều kiện (ví dụ: nghỉ việc trước ngày trả, hoặc được ghi “không đủ điều kiện”) không nhận thưởng.','Staff marked not eligible (e.g. left before the payment date) do not receive it.'],
+   [`Phần đánh giá (${wD}%) do Ban giám đốc toàn quyền quyết định.`,`The assessment part (${wD}%) is decided at the sole discretion of management.`],
+   ['Cách tính thưởng có thể thay đổi từ năm này sang năm khác, không cần báo trước, theo toàn quyền quyết định của Ban giám đốc.','The bonus calculation may change from year to year, without warning, at full management discretion.']]
+   .forEach(([v,e])=>{doc.setFont('Inter','bold');doc.setFontSize(9.6);doc.setTextColor(...AMB);doc.text('•',M,y);para(v,e,4)});
+  const tot=doc.getNumberOfPages();for(let p=1;p<=tot;p++)foot(p,tot);
+  const name=`SH_Service_Bonus_Explained_DRAFT_${vnStamp(meta.asAt)}.pdf`;doc.save(name);return name;
 }
 </script>
 <script>
 {
 const DEF={min:4450000,pct:0,yrs:25,rFloor:true,rSen:false,rPct:false,
 grades:[{id:'G1',name:'Support (cleaning, kitchen, warehouse, security)',f:1.00,c:1.40,s:5},{id:'G2',name:'Line operator (packing, depalletise)',f:1.00,c:1.40,s:5},{id:'G3',name:'Skilled / licensed',f:1.07,c:1.60,s:5},{id:'G4',name:'Office',f:1.07,c:1.60,s:5},{id:'G5',name:'Lead',f:1.30,c:1.90,s:5},{id:'G6',name:'Supervisor / Manager',f:1.65,c:2.30,s:5},{id:'G7',name:'Management',f:2.40,c:3.50,s:5}],
-wd:275,wS:0.5,wA:0.25,wD:0.25,si:17.32,hi:3,ui:1,un:2,mF:30000,mM:20000,ePay:true,eSi:8,eHi:1.5,eUi:1,
+wd:275,wS:0.5,wA:0,wD:0.5,si:17.32,hi:3,ui:1,un:2,mF:30000,mM:20000,ePay:true,eSi:8,eHi:1.5,eUi:1,
 scale:[[0,0],[1,50],[2,80],[3,100],[5,120],[7,140],[9,160],[11,180],[13,200],[20,300]],
 ov:{},hide:['fl','ce','why','yrsB','maxp','att','alw','ben','ins'],vDiv:[],vGr:[],vCol:'stat',vNames:false,smShow:'both',wide:false,dense:false,sort:[['g',1],['pos',1],['ten',-1]]};
 const KEY='sh_payband_v2',CKEY='sh_payband_conn';
@@ -643,11 +760,13 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.grades)S=clone(DEF);S.ov??={};S.sort??=clone(DEF.sort);for(const k of ['wd','wS','wA','wD','si','hi','ui','un','mF','mM','ePay','eSi','eHi','eUi','scale'])S[k]??=clone(DEF[k]);S.hide??=clone(DEF.hide);S.vDiv??=[];S.vGr??=[];S.vCol??='stat';S.vNames??=false;S.smShow??='both';if(!S.v23){S.smShow='both';S.v23=1}
 let C={};try{C=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const TKEY='sh_payband_tok';
-if(!C.keep){try{C.tok=sessionStorage.getItem(TKEY)||''}catch(e){C.tok=''}}   // not kept: password only for this browser tab
+if(!C.keep)C.tok='';   // not kept: the password lives in memory only, so every refresh asks again
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const saveC=()=>{try{const o={...C};if(!o.keep)delete o.tok;localStorage.setItem(CKEY,JSON.stringify(o));if(C.keep)sessionStorage.removeItem(TKEY);else sessionStorage.setItem(TKEY,C.tok||'')}catch(e){}};
+const saveC=()=>{try{const o={...C};if(!o.keep)delete o.tok;localStorage.setItem(CKEY,JSON.stringify(o));sessionStorage.removeItem(TKEY)}catch(e){}};
 if(!C.keep)saveC();   // clean up a password left on this device by older versions
 const AS=new Date(2027,0,1);
+// full calendar years from d to AS (= DATEDIF(d, 31/12/2026+1, "Y")); no day-count division, so leap years can't cost a year
+const fullYrs=d=>d?AS.getFullYear()-d.getFullYear()-((AS.getMonth()<d.getMonth()||(AS.getMonth()===d.getMonth()&&AS.getDate()<d.getDate()))?1:0):null;
 const f=n=>Math.round(n).toLocaleString('en-US');
 const fm=n=>(n/1e6).toFixed(2)+'M';
 const fb=n=>Math.abs(n)>=1e9?(n/1e9).toFixed(2)+'B':fm(n);
@@ -677,23 +796,23 @@ function setEmp(rows){
   EMP=rows.filter(r=>String(r.EMPID??'').trim()).map(r=>{const s=pDate(r.DateStart),b=pDate(r.DateBirth);return{
     id:normId(r.EMPID),vn:r.Fullname_VN??'',name:r.Fullname_ENG||r.Fullname_VN||'',gender:r.Gender??'',dob:b,start:s,divVN:r.DivisionVN??'',div:r.Division||r.DivisionVN||'',
     sal:num(r.CurrentSalary),grade:String(r.Grade??'').trim(),dec:normDec(r.Decision),note:String(r.DecisionNote??''),ap:String(r.ApprovedPay??'').trim()===''?null:num(r.ApprovedPay),title:r.JobTitle||r.Division||'',active:String(r.Active??'Y').trim().toUpperCase()!=='N',notes:r.Notes??'',
-    ten:s?(AS-s)/31557600000:null,age:b?(AS-b)/31557600000:null,
+    ten:s?(AS-s)/31557600000:null,fy:fullYrs(s),age:b?(AS-b)/31557600000:null,
     prior:blank(r.YearsService2026Prior)?null:num(r.YearsService2026Prior),elig:String(r.BonusEligible??'Y').trim().toUpperCase()!=='N',disc:blank(r.DiscretionPct)?100:num(r.DiscretionPct),
     ms:String(r.MultiSkill??'').trim().toUpperCase()==='Y',msJobs:String(r.MultiSkillJobs??''),msAllow:num(r.MultiSkillAllowance),mDays:num(r.MachineDays2026),hpd:num(r.HoursPerDay)||8,insSal:blank(r.InsuranceSalary)?null:num(r.InsuranceSalary)}});
   PEND={};LOADED_AT=new Date();grades();filters();chips();render();
   say(`Loaded ${EMP.length} employees at ${new Date().toLocaleTimeString()}.`);
 }
-let SRC='',LOADED_AT=null,RO=false,LOCKED=true;
+let SRC='',LOADED_AT=null,RO=false,LOCKED=true,SHOWN=[],WMIG=false;
 function lockUI(msg){LOCKED=true;document.body.classList.add('locked');EMP=[];LR=[];PEND={};
   $('gUrl').value=C.url||'';$('gWho').value=C.dev||'';$('gKeep').checked=!!C.keep;$('gPw').value='';$('gMsg').textContent=msg||'';$('gGo').disabled=false;
   setTimeout(()=>($('gUrl').value?$('gPw'):$('gUrl')).focus(),50)}
 function unlockUI(){LOCKED=false;document.body.classList.remove('locked')}
 // read-only (viewer key): every control that changes data or shared settings is locked; view controls stay usable
-const RO_IDS=['cMin','cPct','cYrs','rFloor','rSen','rPct','bEpay','bEsi','bEhi','bEui','bWd','bWs','bWa','bWdi','bSi','bHi','bUi','bUn','bMf','bMm','cAuto','fCsv'];
+const RO_IDS=['cMin','cPct','cYrs','rFloor','rSen','rPct','bEpay','bEsi','bEhi','bEui','bWs','bWdi','bSi','bHi','bUi','bUn','bMf','bMm','cAuto','fCsv'];
 function roLock(){if(!RO)return;document.body.classList.add('ro');$('roBan').hidden=false;
   RO_IDS.forEach(i=>{const el=document.getElementById(i);if(el)el.disabled=true});
   document.querySelectorAll('#gt input,#gt select,#sct input,#te [data-k],#t-bon [data-k]').forEach(el=>{el.disabled=true;el.tabIndex=-1})}   // 'sheet' or 'csv' — where the current employee data came from
-const APP_VER='2.12.0',SCRIPT_VER=APP_VER.split('.').slice(0,2).join('.');   // patch releases (2.5.x) need no Apps Script change
+const APP_VER='2.12.7',SCRIPT_VER=APP_VER.split('.').slice(0,2).join('.');   // patch releases (2.5.x) need no Apps Script change
 const verChk=v=>{v=v||'2.0';const ok=v===SCRIPT_VER;$('sver').textContent=ok?`Apps Script v${v} ✓ matches`:`Apps Script v${v} ✗ needs v${SCRIPT_VER}`;$('sver').style.fontWeight=ok?'400':'700';return ok?'':` Apps Script is v${v} but this modeller needs v${SCRIPT_VER}: paste SH_PayBand_Code_v${SCRIPT_VER}.gs into Apps Script and redeploy as a new version.`};
 async function call(body){
   if(!C.url||!C.tok){setTab('sal');$('conn').open=true;throw new Error('Enter the web app URL and token in "Connection to Google Sheet".')}
@@ -708,7 +827,8 @@ const normId=v=>String(v??'').trim().replace(/\.0+$/,'');
 const SYNC=['min','pct','yrs','rFloor','rSen','rPct','grades','wd','wS','wA','wD','si','hi','ui','un','mF','mM','ePay','eSi','eHi','eUi','scale'];
 let SET_AT=null,setTimer=null,setSaving=false;
 const setStat=(t,bad)=>{$('setst').textContent=t;$('setst').style.fontWeight=bad?'700':'400'};
-function applySet(o){SYNC.forEach(k=>{if(o[k]!=null)S[k]=clone(o[k])});SET_AT=o.updatedAt||null;save();loadCtl();loadB();grades();filters();chips();render();
+function applySet(o){SYNC.forEach(k=>{if(o[k]!=null)S[k]=clone(o[k])});
+  if(S.wA){S.wD=Math.max(0,1-S.wS);S.wA=0;WMIG=true}else if(Math.abs(S.wS+S.wD-1)>0.001){S.wD=Math.max(0,1-S.wS);WMIG=true}S.wA=0;SET_AT=o.updatedAt||null;save();loadCtl();loadB();grades();filters();chips();render();
   setStat(`settings ✓ from sheet${o.updatedAt?' · saved '+new Date(o.updatedAt).toLocaleString()+(o.updatedBy?' on '+o.updatedBy:''):''}`)}
 async function saveSet(){
   if(SRC!=='sheet'||RO)return;
@@ -725,6 +845,7 @@ $('bLoad').onclick=async()=>{say('Loading from sheet…');let first='';try{const
   if(j.settings&&j.settings.grades&&j.settings.grades.length){applySet(j.settings);if(!RO&&migrateG()){all();await saveSet();first+=' New grade structure applied (G5 Lead added; Supervisor/Manager is now G6, Management G7) and saved to the sheet. Staff grades were not changed — move people in Employees.'}}else{SET_AT=null;saveSet();first=' First run: this device\'s grades and rules were saved to the sheet (new Settings and Grades tabs).'}
   const vm=verChk(j.version);let mig=0;if(RO)S.ov={};for(const id in S.ov){const e=EMP.find(x=>x.id===id);if(e&&!e.dec){setPend(id,'Decision','Override');setPend(id,'ApprovedPay',S.ov[id]);mig++}}S.ov={};save();
   roLock();unlockUI();
+  if(WMIG&&!RO){WMIG=false;saveSet();first+=` Service bonus is now ${Math.round(S.wS*100)}% service + ${Math.round(S.wD*100)}% management discretion (attendance removed); saved to the sheet.`}
   say(`Loaded ${EMP.length} employees from the Google Sheet at ${new Date().toLocaleTimeString()}${RO?' (read-only viewer access)':''}.`+(mig?` Moved ${mig} override(s) from this browser into the sheet.`:'')+first+vm,!!vm);render();if(mig)queueSave()}catch(e){say(e.message,1);if(LOCKED){$('gMsg').textContent=/Invalid token/i.test(e.message)?'Wrong password.':e.message;$('gGo').disabled=false;$('gPw').select()}}};
 let saving=false,saveTimer=null;
 async function saveNow(){
@@ -768,18 +889,19 @@ const up1k=v=>Math.ceil(v/1000)*1000;
 const gradeId=e=>val(e,'Grade');
 const titleOf=e=>val(e,'JobTitle');
 // ---------- Total Reward: service bonus, allowances, benefits, employer insurance ----------
+const scaleGroups=sc=>{const a=[...sc].sort((x,y)=>x[0]-y[0]),g=[];a.forEach(([lo,p])=>{if(g.length&&g[g.length-1][1]===p)return;g.push([lo,p])});return g};
 const maxPctOf=y=>{let m=0;[...S.scale].sort((a,b)=>a[0]-b[0]).forEach(([mn,pc])=>{if(y>=mn)m=pc});return m};
 function reward(e,p){
-  const est=e.prior==null,yrsB=est?(e.ten!=null?Math.floor(e.ten):0):e.prior+1,maxp=maxPctOf(yrsB);
+  const est=e.prior==null,yrsB=est?(e.fy!=null?Math.max(0,e.fy):0):e.prior+1,maxp=maxPctOf(yrsB);
   const L=LEAVE[e.id],lvDays=L?L.tot/(e.hpd||8):0,att=L?Math.max(0,Math.min(1,(S.wd-lvDays)/S.wd)):1;
   const dv=val(e,'DiscretionPct'),disc=blank(dv)?100:Math.max(0,Math.min(100,+dv));
-  const factor=S.wS+S.wA*att+S.wD*disc/100;
+  const factor=S.wS+S.wD*disc/100;   // 2.12.3: attendance removed — service + management discretion only
   const bonus=e.elig?Math.round(e.sal*maxp/100*factor/1000)*1000:0;
   const mRate=e.div==='Filling'?S.mF:e.div==='Mixing'?S.mM:0,mach=mRate*(e.mDays||0),msA=e.ms?(e.msAllow||0)*12:0,alw=mach+msA;
   const B=BEN[e.id],ben=B?B.h+B.e+B.s:0;
   const insBase=e.insSal!=null?e.insSal:p+(e.ms?(e.msAllow||0):0),siY=Math.round(insBase*S.si/100*12),hiY=Math.round(insBase*S.hi/100*12),uiY=Math.round(insBase*S.ui/100*12),unY=Math.round(insBase*S.un/100*12),esY=S.ePay?Math.round(insBase*(S.eSi+S.eHi+S.eUi)/100*12):0,ins=siY+hiY+uiY+unY+esY;
   const base12=p*12;
-  return{yrsB,yrsEst:est,maxp,lvDays,hasLv:!!L,att,disc,factor,bonus,mach,msA,alw,ben,B:B||null,insBase,insEst:e.insSal==null,siY,hiY,uiY,unY,esY,ins,base12,tr:base12+bonus+alw+ben+ins};
+  return{yrsB,yrsEst:est,fy:e.fy,prior:e.prior,maxp,lvDays,hasLv:!!L,att,disc,factor,bonus,mach,msA,alw,ben,B:B||null,insBase,insEst:e.insSal==null,siY,hiY,uiY,unY,esY,ins,base12,tr:base12+bonus+alw+ben+ins};
 }
 function calc(){
   const act=EMP.filter(e=>e.active||$('fInact').checked);
@@ -990,6 +1112,7 @@ function emps(R){
   const q=$('fq').value.trim().toLowerCase(),fg=$('fg').value,fd=$('fd').value,fs=$('fs').value,fgen=$('fgen').value,fdec=$('fdec').value,gp=$('grp').value;
   const fnote=$('fnote').value,fnt=fold($('fnt').value.trim()),qq=fold(q);
   let rs=R.filter(r=>(!qq||hay(r).includes(qq))&&(!fnote||(fnote==='has'?!!String(r.dnote||'').trim():!String(r.dnote||'').trim()))&&(!fnt||fold(r.dnote).includes(fnt))&&(!fg||r.g.id===fg)&&(!fd||r.div===fd)&&(!fs||r.stat===fs)&&(!fgen||r.gender===fgen)&&(!fdec||(fdec==='none'?!r.dec:fdec==='decided'?['No change','Approved','Override'].includes(r.dec):fdec==='warn'?r.warn.length>0:r.dec===fdec))).sort(cmp);
+  SHOWN=rs;
   const V=COLS.filter(c=>!S.hide.includes(c[0])),NC=V.length;
   const head='<thead><tr>'+V.map(([k,l,,n])=>`<th class="${SF[k]?'s':''} ${n?'num':''}" ${SF[k]?`data-s="${k}"`:''}>${l}${S.sort[0]?.[0]===k?(S.sort[0][1]>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead>';
   const row=r=>`<tr class="${PEND[r.id]?'pend ':''}${r.dec==='Review'?'rev':''}">`+V.map(([k,,fn,n])=>`<td class="${n?'num':''}">${fn(r)}</td>`).join('')+'</tr>';
@@ -1099,7 +1222,7 @@ function yos(R){
   sv.innerHTML=s;$('yOv').value=ov;YTIP={rows,L,unit,x:X,y:Y,W};
   $('yLeg').innerHTML=used.map(g=>`<span data-g="${esc(g.id)}" class="${hi?(g.id===hi?'on':'off'):''}" role="button" tabindex="0" aria-pressed="${g.id===hi}"><i style="background:${yColor(g.id)}"></i>${esc(g.id)} ${esc(g.name)}</span>`).join('')+`<span><i style="background:var(--band);border-radius:2px"></i>within ±${YOUT}% of the overall trend</span><span><i style="background:transparent;border:2px solid var(--red)"></i>outlier</span>`+((ov==='bands'||ov==='both')&&yrMode?`<span style="color:var(--amb)">Pay bands are monthly, so they show only with Measure = base salary / month.</span>`:'');
   // ---- groups (service bonus tiers) ----
-  const tiers=S.scale.map((t,i)=>{const lo=t[0],hi=S.scale[i+1]?.[0]??Infinity;return{lo,hi,l:hi===Infinity?`${lo}+ yrs`:hi-1===lo?`${lo} yr${lo===1?'':'s'}`:`${lo}–${hi-1} yrs`}});
+  const SG=scaleGroups(S.scale);const tiers=SG.map((t,i)=>{const lo=t[0],hi=SG[i+1]?.[0]??Infinity;return{lo,hi,l:hi===Infinity?`${lo}+ yrs`:hi-1===lo?`${lo} yr${lo===1?'':'s'}`:`${lo}–${hi-1} yrs`}});
   if(tiers.length&&tiers[0].lo>0)tiers.unshift({lo:0,hi:tiers[0].lo,l:`under ${tiers[0].lo} yr${tiers[0].lo===1?'':'s'}`});
   const gy=r=>Math.floor(yYrs(r));
   const gRows=tiers.map(t=>{const rr=rows.filter(r=>gy(r)>=t.lo&&gy(r)<t.hi);if(!rr.length)return null;
@@ -1154,7 +1277,7 @@ $('yLeg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.ta
 
 // ---------- settings controls (bonus, allowances, insurance) ----------
 // weights are stored as fractions (0.5) but shown as % (50)
-const BCTL={bEsi:['eSi',1],bEhi:['eHi',1],bEui:['eUi',1],bWd:['wd',1],bWs:['wS',100],bWa:['wA',100],bWdi:['wD',100],bSi:['si',1],bHi:['hi',1],bUi:['ui',1],bUn:['un',1],bMf:['mF',1],bMm:['mM',1]};
+const BCTL={bEsi:['eSi',1],bEhi:['eHi',1],bEui:['eUi',1],bWs:['wS',100],bWdi:['wD',100],bSi:['si',1],bHi:['hi',1],bUi:['ui',1],bUn:['un',1],bMf:['mF',1],bMm:['mM',1]};
 function loadB(){$('bEpay').checked=!!S.ePay;for(const i in BCTL){const [k,m]=BCTL[i];$(i).value=+(S[k]*m).toFixed(4)}scaleT()}
 $('bEpay').addEventListener('change',()=>{S.ePay=$('bEpay').checked;queueSet();render()});
 for(const i in BCTL)$(i).addEventListener('input',()=>{const [k,m]=BCTL[i];S[k]=(+$(i).value||0)/m;queueSet();render()});
@@ -1198,17 +1321,19 @@ function checks(){
   const A=LR,act=new Set(EMP.filter(e=>e.active).map(e=>e.id)),all=new Set(EMP.map(e=>e.id)),C=[];
   const add=(pg,t,list)=>{if(list.length)C.push([pg,t,list])};
   const dup=rows=>{const s=new Set,d=new Set;rows.forEach(x=>{const id=normId(x.EMPID);if(s.has(id))d.add(id);s.add(id)});return [...d]};
-  add('bon','No leave row: attendance assumed 100%',A.filter(r=>!r.hasLv).map(r=>r.id+' '+r.name));
   add('bon','Leave above the monthly maximum (more than 27 days in a month)',A.filter(r=>r.hasLv&&LEAVE[r.id].m.some(h=>h>27*r.hpd)).map(r=>`${r.id} ${r.name} (${MON.filter((m,i)=>LEAVE[r.id].m[i]>27*r.hpd).join(', ')})`));
   add('bon','Leave hours all multiples of 12 but 8 h/day used: 12-hour shifts? Set HoursPerDay',A.filter(r=>r.hasLv&&r.hpd===8&&LEAVE[r.id].tot>0&&LEAVE[r.id].m.every(h=>h%12===0)).map(r=>r.id+' '+r.name));
   add('bon','Long absence over 30 days: check leave type (maternity / SI sick leave may not lawfully reduce a bonus)',A.filter(r=>r.lvDays>30).map(r=>`${r.id} ${r.name} (${r.lvDays.toFixed(0)} d)`));
   add('bon','Leave Total differs from the sum of months (Total used)',A.filter(r=>r.hasLv&&Math.abs(LEAVE[r.id].tot-LEAVE[r.id].sum)>0.5).map(r=>`${r.id} ${r.name} (${LEAVE[r.id].sum}→${LEAVE[r.id].tot} h)`));
   add('bon','Leave rows for people not active in the model',LEAVE_ROWS.map(x=>normId(x.EMPID)).filter(id=>id&&!act.has(id)));
   add('bon','Same EMPID more than once in the Leave tab (last row used)',dup(LEAVE_ROWS));
-  add('bon','YearsService2026Prior blank: years estimated from start date',A.filter(r=>r.yrsEst).map(r=>`${r.id} ${r.name} (${r.yrsB})`));
-  add('bon','Moves up a bonus tier this year: check the years',A.filter(r=>!r.yrsEst&&maxPctOf(r.yrsB)>maxPctOf(r.yrsB-1)&&r.yrsB>=13).map(r=>`${r.id} ${r.name} (${r.yrsB-1}→${r.yrsB} yrs, ${maxPctOf(r.yrsB-1)}%→${r.maxp}%)`));
+  add('bon','Years taken from YearsService2026Prior + 1, not from DateStart (clear the cell to use the contract date)',A.filter(r=>!r.yrsEst).map(r=>`${r.id} ${r.name} (${r.yrsB})`));
+  add('bon','YearsService2026Prior + 1 differs from full years since DateStart',A.filter(r=>!r.yrsEst&&r.fy!=null&&r.prior+1!==r.fy).map(r=>`${r.id} ${r.name} (old list ${r.prior}+1=${r.prior+1}, DateStart ${r.fy})`));
+  add('bon','No DateStart and no YearsService2026Prior: years set to 0',A.filter(r=>r.yrsEst&&r.fy==null).map(r=>r.id+' '+r.name));
+  add('bon','DateStart after 31/12/2026',A.filter(r=>r.fy!=null&&r.fy<0).map(r=>r.id+' '+r.name));
+  add('bon','Moves up a bonus tier this year: check the years',A.filter(r=>maxPctOf(r.yrsB)>maxPctOf(r.yrsB-1)&&r.yrsB>=13).map(r=>`${r.id} ${r.name} (${r.yrsB-1}→${r.yrsB} yrs, ${maxPctOf(r.yrsB-1)}%→${r.maxp}%)`));
   add('bon','Not eligible for the service bonus (BonusEligible = N)',A.filter(r=>!r.elig).map(r=>r.id+' '+r.name));
-  add('bon','Discretion below 100%: confirm the reason is written down',A.filter(r=>r.elig&&r.disc<100).map(r=>`${r.id} ${r.name} (${r.disc}%)`));
+  add('bon','Discretion below 100%',A.filter(r=>r.elig&&r.disc<100).map(r=>`${r.id} ${r.name} (${r.disc}%)`));
   add('alw','Filling / Mixing staff with no MachineDays2026',A.filter(r=>(r.div==='Filling'||r.div==='Mixing')&&!r.mDays).map(r=>r.id+' '+r.name));
   add('alw','Machine days entered but division is not Filling or Mixing (not paid)',A.filter(r=>r.mDays&&r.div!=='Filling'&&r.div!=='Mixing').map(r=>`${r.id} ${r.name} (${r.div})`));
   add('alw','Machine days above the working days in the year',A.filter(r=>r.mDays>S.wd).map(r=>`${r.id} ${r.name} (${r.mDays} d)`));
@@ -1226,7 +1351,7 @@ function showChecks(el,C,tag){$(el).innerHTML=C.map(([pg,t,l])=>`<li>${tag?`<spa
 
 // ---------- header KPIs per page ----------
 const PK={
-  bon:R=>{const E=R.filter(r=>r.elig),T=sumK(E,'bonus'),B=sumK(E,'sal');return tile(fb(T)+' ₫','service bonus total')+tile(E.length+' / '+R.length,'staff eligible')+tile(fm(E.length?T/E.length:0)+' ₫','average per person')+tile((B?T/B:0).toFixed(2)+' months','average, in months of pay')+tile(pct(sumK(E,'att'),E.length),'average attendance')+tile(R.filter(r=>r.yrsEst).length,'with estimated years')},
+  bon:R=>{const E=R.filter(r=>r.elig),T=sumK(E,'bonus'),B=sumK(E,'sal');return tile(fb(T)+' ₫','service bonus total')+tile(E.length+' / '+R.length,'staff eligible')+tile(fm(E.length?T/E.length:0)+' ₫','average per person')+tile((B?T/B:0).toFixed(2)+' months','average, in months of pay')+tile(R.filter(r=>!r.yrsEst).length,'years from old list')},
   alw:R=>{const T=sumK(R,'alw');return tile(fb(T)+' ₫','allowances / year')+tile(fb(sumK(R,'mach'))+' ₫','machine allowance','#0072B2')+tile(fb(sumK(R,'msA'))+' ₫','multi-skill allowance','#E69F00')+tile(R.filter(r=>r.alw>0).length,'staff receiving')},
   ben:R=>{const W=R.filter(r=>r.ben>0),T=sumK(R,'ben');return tile(fb(T)+' ₫','benefits / year')+BENC.map(([k,l,c])=>tile(fb(sumK(R,r=>r.B?r.B[k]:0))+' ₫',l,c)).join('')+tile(W.length,'staff receiving')},
   ins:R=>{const T=sumK(R,'ins');return tile(fb(T)+' ₫','company cost / year')+INSC.map(([k,l,c])=>tile(fb(sumK(R,k))+' ₫',l,c)).join('')+tile(pct(T,sumK(R,'base12')),'of 2027 base pay')},
@@ -1242,11 +1367,11 @@ function tabBadges(R){const n=R.length;
 function pages(R){
   const C=checks();
   // settings summaries (always kept in step)
-  const ws=Math.round((S.wS+S.wA+S.wD)*1000)/10;
-  $('wBar').innerHTML=[[S.wS,'#0072B2'],[S.wA,'#009E73'],[S.wD,'#CC79A7']].map(([w,c])=>w>0?`<i style="background:${c};flex:${w}"></i>`:'').join('');
+  const ws=Math.round((S.wS+S.wD)*1000)/10;
+  $('wBar').innerHTML=[[S.wS,'#0072B2'],[S.wD,'#CC79A7']].map(([w,c])=>w>0?`<i style="background:${c};flex:${w}"></i>`:'').join('');
   $('wSum').innerHTML=Math.abs(ws-100)<0.01?'<span class="chk ok">100% ✓</span>':`<span class="chk bad">${ws}% · should be 100%</span>`;
-  {const b=5000000,y=10,mp=maxPctOf(y),a=0.96,d=100,fc=S.wS+S.wA*a+S.wD*d/100;
-   $('bEx').innerHTML=`Example: base <b>${f(b)}</b>, ${y} years (max <b>${mp}%</b>), attendance 96%, discretion 100%<br>${f(b)} × ${mp}% × (${(S.wS*100).toFixed(0)}% + ${(S.wA*100).toFixed(0)}% × 96% + ${(S.wD*100).toFixed(0)}% × 100%) = <b>${f(Math.round(b*mp/100*fc/1000)*1000)} ₫</b>`}
+  {const b=5000000,y=10,mp=maxPctOf(y),d=80,fc=S.wS+S.wD*d/100;
+   $('bEx').innerHTML=`Example: base <b>${f(b)}</b>, ${y} years (max <b>${mp}%</b>), discretion 80%<br>${f(b)} × ${mp}% × (${(S.wS*100).toFixed(0)}% + ${(S.wD*100).toFixed(0)}% × 80%) = <b>${f(Math.round(b*mp/100*fc/1000)*1000)} ₫</b>`}
   scaleT();
   {const er=S.si+S.hi+S.ui+S.un,ee=S.eSi+S.eHi+S.eUi;$('insTot').textContent=S.ePay?`${er.toFixed(2)}% + ${ee.toFixed(2)}% = ${(er+ee).toFixed(2)}%`:er.toFixed(2)+'%';$('eeBox').style.opacity=S.ePay?1:.5}
   $('insN1').textContent=R.filter(r=>!r.insEst).length+' staff';$('insN2').textContent=R.filter(r=>r.insEst).length+' staff';
@@ -1257,13 +1382,12 @@ function pages(R){
     divBars('bonDiv',R.filter(r=>r.elig),[['bonus','Service bonus','#E69F00']],'');
     ptab('bon',[['id','ID',r=>r.id],['name','Name',nm],['div','Division',r=>esc(r.div)],
       ['sal','2026 base ₫',r=>f(r.sal),1],
-      ['yrsB','Years',r=>r.yrsB+(r.yrsEst?est('Estimated from start date: YearsService2026Prior is blank'):''),1],
+      ['yrsB','Years',r=>r.yrsB+(!r.yrsEst?est('From YearsService2026Prior + 1, not DateStart'):''),1],
       ['maxp','Max %',r=>r.maxp+'%',1],
       ['lvDays','Leave days',r=>r.hasLv?r.lvDays.toFixed(1):'—',1],
-      ['att','Attendance',r=>r.hasLv?(r.att*100).toFixed(1)+'%':'100%'+est('No leave row: 100% assumed'),1],
       ['disc','Discretion',r=>`<span class="ig sm"><input class="dsc" type="number" min="0" max="100" step="5" data-id="${r.id}" data-k="DiscretionPct" value="${r.disc}" aria-label="Discretion % for ${esc(r.name)}" style="border:0;width:58px"><span>%</span></span>`,1],
       ['factor','Factor',r=>(r.factor*100).toFixed(1)+'%',1],
-      ['bonus','Bonus ₫',r=>r.elig?`<b data-t="${esc(`${f(r.sal)} × ${r.maxp}% × (${(S.wS*100).toFixed(0)}% + ${(S.wA*100).toFixed(0)}% × ${(r.att*100).toFixed(1)}% + ${(S.wD*100).toFixed(0)}% × ${r.disc}%)<br>= ${f(r.sal*r.maxp/100*r.factor)} → rounded ${f(r.bonus)} ₫`)}">${f(r.bonus)}</b>`:'<span style="color:var(--mute)">not eligible</span>',1],
+      ['bonus','Bonus ₫',r=>r.elig?`<b data-t="${esc(`${f(r.sal)} × ${r.maxp}% × (${(S.wS*100).toFixed(0)}% + ${(S.wD*100).toFixed(0)}% × ${r.disc}%)<br>= ${f(r.sal*r.maxp/100*r.factor)} → rounded ${f(r.bonus)} ₫`)}">${f(r.bonus)}</b>`:'<span style="color:var(--mute)">not eligible</span>',1],
       ['mo','Months',r=>r.sal?(r.bonus/r.sal).toFixed(2):'—',1,r=>r.sal?r.bonus/r.sal:0]],
       P,{sal:f(sumK(P,'sal')),bonus:f(sumK(P,'bonus')),mo:(sumK(P,'sal')?sumK(P,'bonus')/sumK(P,'sal'):0).toFixed(2)});
     showChecks('c-bon',C.filter(c=>c[0]==='bon'))}
@@ -1341,7 +1465,7 @@ function all(){save();grades();filters();chips();render()}
 
 const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
 const today=()=>new Date().toLocaleDateString('en-CA');
-$('bCsv').onclick=()=>{const R=calc().sort(cmp),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('payband_results_'+today()+'.csv','﻿'+['EMPID,Name,Ten,Division,JobTitle,Grade,Gender,Age,DateStart,Years,Current,BandFloor,BandCeiling,BandPositionPct,ProposedBandPositionPct,Status,Proposed,Change,ChangePct,Why,Decision,DecisionNote,ApprovedPay,RulesProposed,Warning,BonusYears,BonusMaxPct,LeaveDays,AttendancePct,DiscretionPct,Bonus2026,Allowances,Benefits,EmployerInsurance,Base2027x12,TotalReward2027'].concat(R.map(r=>[r.id,q(r.name),q(r.vn),q(r.div),q(r.title),r.g.id,r.gender,r.age!=null?Math.floor(r.age):'',fDate(r.start),r.ten!=null?r.ten.toFixed(1):'',r.sal,r.fl,r.ce,Math.round(r.pos*100)||0,Math.round(r.ppos*100)||0,r.stat,r.p,r.d,r.dp.toFixed(1),q(r.why),q(r.dec),q(r.dnote),r.ap??'',r.ruleP,q(r.warn.join('; ')),r.yrsB,r.maxp,r.lvDays.toFixed(1),(r.att*100).toFixed(1),r.disc,r.bonus,r.alw,r.ben,r.ins,r.base12,r.tr].join(','))).join('\n'),'text/csv')};
+$('bCsv').onclick=()=>{const R=calc().sort(cmp),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('payband_results_'+today()+'.csv','﻿'+['EMPID,Name,Ten,Division,JobTitle,Grade,Gender,Age,DateStart,Years,Current,BandFloor,BandCeiling,BandPositionPct,ProposedBandPositionPct,Status,Proposed,Change,ChangePct,Why,Decision,DecisionNote,ApprovedPay,RulesProposed,Warning,BonusYears,BonusMaxPct,DiscretionPct,Bonus2026,Allowances,Benefits,EmployerInsurance,Base2027x12,TotalReward2027'].concat(R.map(r=>[r.id,q(r.name),q(r.vn),q(r.div),q(r.title),r.g.id,r.gender,r.age!=null?Math.floor(r.age):'',fDate(r.start),r.ten!=null?r.ten.toFixed(1):'',r.sal,r.fl,r.ce,Math.round(r.pos*100)||0,Math.round(r.ppos*100)||0,r.stat,r.p,r.d,r.dp.toFixed(1),q(r.why),q(r.dec),q(r.dnote),r.ap??'',r.ruleP,q(r.warn.join('; ')),r.yrsB,r.maxp,r.disc,r.bonus,r.alw,r.ben,r.ins,r.base12,r.tr].join(','))).join('\n'),'text/csv')};
 $('bReset').onclick=()=>{const b=$('bReset');if(b.dataset.c){S=clone(DEF);loadCtl();loadB();sorts();colMenu();lay();chips();all();queueSet();b.textContent='Reset settings';delete b.dataset.c;say(SRC==='sheet'?'Grades and rules reset to defaults and saved to the sheet (logged in Change_Log). Employee data untouched.':'Settings reset on this device.')}else{b.dataset.c=1;b.textContent='Click again to confirm';setTimeout(()=>{b.textContent='Reset settings';delete b.dataset.c},4000)}};
 // ---------- Remuneration Board PDF lists ----------
 const boardList=async kind=>{
@@ -1353,7 +1477,23 @@ const boardList=async kind=>{
     say(`Downloaded ${nm}: all ${R.length} active staff, grouped by grade. Filters on this page are not applied.`)}
   catch(e){say('PDF failed: '+e.message,1)}
   b.disabled=false};
-$('bPdfS').onclick=()=>boardList('simple');$('bPdfD').onclick=()=>boardList('detail');
+$('bPdfS').onclick=()=>boardList('simple');
+$('bBonPdf').onclick=async()=>{const b=$('bBonPdf');b.disabled=true;say('Making the PDF…');
+  try{const nm=await bonusInfoPdf(S,{asAt:new Date(),setAt:SET_AT,logo:document.querySelector('header.top img').src,ver:'Modeller v'+APP_VER});say('Downloaded '+nm+': formula, bonus scale, examples and rules. No individual data.')}catch(e){say('PDF failed: '+e.message,1)}b.disabled=false};
+// what the Employees table currently shows, in words, for the PDF
+function filterText(){const t=[],sel=id=>{const e=$(id);return e&&e.value?e.options[e.selectedIndex].text:''};
+  if($('fq').value.trim())t.push(`search "${$('fq').value.trim()}"`);[['fg','grade'],['fd','division'],['fs','status'],['fgen','gender'],['fdec','decision'],['fnote','note']].forEach(([id,l])=>{const v=sel(id);if(v)t.push(`${l}: ${v}`)});
+  if($('fnt').value.trim())t.push(`note contains "${$('fnt').value.trim()}"`);
+  const so=(S.sort||[]).filter(x=>x&&x[0]).map(([k,d])=>{const c=COLS.find(c=>c[0]===k);return (c?c[1]:k)+(d>0?' ↑':' ↓')});
+  return (t.length?t.join(', '):'all active staff')+(so.length?' · sorted by '+so.join(', '):'')}
+$('bPdfL').onclick=async()=>{
+  if(!EMP.length){say('Load employee data first.',1);return}
+  if(Object.keys(PEND).length){say('Save your changes to the sheet first, so the PDF matches what the board sees.',1);return}
+  const nMax=+$('pdfN').value||0,rows=SHOWN.filter(r=>r.active).slice(0,nMax||undefined);if(!rows.length){say('The Employees table shows no one: change the filters first.',1);return}
+  const b=$('bPdfL');b.disabled=true;say('Making the PDF…');
+  try{const nm=await boardPdf('list',rows,S,{asAt:new Date(),dataAt:LOADED_AT,setAt:SET_AT,src:SRC==='sheet'?'Google Sheet':'CSV file (not the sheet)',logo:document.querySelector('header.top img').src,ver:'Modeller v'+APP_VER,filter:filterText()+(nMax?` · first ${nMax} rows`:'')});
+    say(`Downloaded ${nm}: ${rows.length} staff, as shown in the Employees table.`)}catch(e){say('PDF failed: '+e.message,1)}
+  b.disabled=false};$('bPdfD').onclick=()=>boardList('detail');
 window.addEventListener('beforeunload',e=>{if(Object.keys(PEND).length){e.preventDefault();e.returnValue=''}});
 
 const ACC={green:['#00a862','light-dark(#00804a,#3fd18e)','light-dark(#d5f2e3,#163a29)'],blue:['#2563eb','light-dark(#1d4ed8,#8fb0ff)','light-dark(#dbe6ff,#18284d)'],teal:['#0f8a80','light-dark(#0b6e66,#4fd1c5)','light-dark(#d2f1ee,#123633)'],slate:['#3b4a5e','light-dark(#334155,#cbd5e1)','light-dark(#e2e8f0,#1e293b)'],plum:['#7c3aed','light-dark(#6d28d9,#c4a8ff)','light-dark(#ece4ff,#2a1d47)'],red:['#c62828','light-dark(#a51f1f,#ff8a80)','light-dark(#fbe0e0,#3d1717)']};
